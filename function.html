@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS-FUNCTION</title>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <input type="number" placeholder="Enter the first number" id="firstValue">
+    <input type="number" placeholder="Enter the second number" id="secondValue"><br><br>
+    <button onclick="multiply()">multiply</button>
+    <button onclick="add()">addition</button>
+     <button onclick="subtract()">subtract</button>
+      <button onclick="Division()">Division</button>
+    <div id="result">result;</div>
+
+    
+    
+
+
+
+
+    <script>
+        function multiply() {
+            const firstNumber =  Number(document.getElementById('firstValue'). value);
+            const secondNumber =Number(document.getElementById('secondValue'). value);
+            const result = (firstNumber * secondNumber);
+            document.getElementById('result'). innerHTML =result;
+            console.log(firstNumber * secondNumber);
+            
+        }
+        
+        function add() {
+            const firstNumber = parseInt(document.getElementById('firstValue'). value)
+            const secondNumber = parseInt(document.getElementById('secondValue'). value)
+            const result = (firstNumber + secondNumber)
+            document.getElementById('result'). innerHTML =result
+            console.log(firstNumber + secondNumber);
+             // parseInt(firstNumber) Number()
+            
+        }
+         
+        function subtract(){
+            const firstNumber = document. getElementById('firstValue'). value
+            const secondNumber = document. getElementById('secondValue'). value
+            const result = (firstNumber - secondNumber)
+            document.getElementById('result').innerHTML =result
+            console.log(firstNumber - secondNumber);
+            
+        }
+        function Division() {
+            const firstNumber = document.getElementById('firstValue').value
+            const secondNumber = document.getElementById('secondValue').value
+            const result = (firstNumber / secondNumber)
+            console.log(firstNumber / secondNumber);
+            document.getElementById('result').innerHTML =result
+           
+        }
+
+
+    </script>
+    
+</body>
+</html>

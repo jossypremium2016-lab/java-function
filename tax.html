@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-left: 220px;
+            text-decoration: underline;
+            margin-top: 20px;
+            color: blueviolet;
+        }
+
+        #grossamount {
+            margin-left: 250px;
+            margin-top: 20px;
+            width: 300px;
+            height: 50px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+        #basic {
+            margin-left: 310px;
+            margin-top: 20px;
+            width: 300px;
+            height: 50px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+        #NHF {
+            margin-left: 400px;
+            margin-top: 20px;
+            width: 300px;
+            height: 50px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+        #insurance {
+            margin-left: 200px;
+            margin-top: 20px;
+            width: 300px;
+            height: 50px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+        #intrest {
+            margin-left: 106px;
+            margin-top: 20px;
+            width: 300px;
+            height: 50px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+        label {
+            font-size: 25px;
+            font-weight: 600;
+            color: rebeccapurple;
+            margin-left: 30px;
+        }
+
+        button {
+            margin-left: 350px;
+            padding: 10px 30px;
+            color: black;
+            background-color: red;
+            border: 1px solid yellow;
+            font-size: 25px;
+            border-radius: 10px;
+
+
+        }
+
+        #taxable-amount {
+            margin-left: 50px;
+            font-size: 40px;
+            font-weight: 700px;
+            color: green;
+
+        }
+         #tax-payable {
+            margin-left: 50px;
+            font-size: 40px;
+            font-weight: 700px;
+            color: red;
+
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Computation Of Taxable Income</h1>
+    <label for="">Total gross amount</label><input type="number" placeholder="Enter your Total Amount received"
+        id="grossamount"><br>
+    <label for="">basic amount</label><input type="number" placeholder="Enter your basic Amount received"
+        id="basic"><br>
+    <label for="">NHF</label> <input type="number" placeholder="Enter amount paid as NHF" id="NHF"><br><br>
+    <!-- <label for="">Pnsion Contribution Annual </label><input type="number" placeholder="Pension" id="Pension-amount"><br><br> -->
+    <label for="">Life Insurance premium</label><input type="number" placeholder="Insurance premium"
+        id="insurance"><br><br>
+    <label for="">intrest on loan for house occupied</label><input type="number" placeholder="Intrest on loan"
+        id="intrest"><br><br>
+        <p id="first">firstcharge</p>
+    <!-- <label for="">Annual rent</label><input type="number" placeholder="rent paid Annual" id="rent"><br><br> -->
+    <!-- <label for="">consolidated relief Allowance</label><input type="number" placeholder="consolidated relief allowance" id="consolidated"><br><br> -->
+    <button onclick="paye()">compute</button>
+    <button onclick="taxo()">compute</button>
+
+    <div id="taxable-amount">taxable-income;</div>
+    <div id="tax-payable">Tax payment</div>
+
+
+    <script>
+        function paye() {
+            const NHF = 2.5
+            const nationalheathscheme = parseInt(document.getElementById('NHF').value)
+            const LifeInsurancepremium = parseInt(document.getElementById('insurance').value)
+            const rentRelief = 20
+            const consolidatedrelief = 20
+            const totalGross = parseInt(document.getElementById('grossamount').value)
+            const pension = 8
+            const intrestonloanforhouseoccupied = parseInt(document.getElementById('intrest').value)
+            const basicsalary = parseInt(document.getElementById('basic').value)
+            const rentReliefeval = (rentRelief / 100 * totalGross)
+            const NHFeval = (NHF / 100 * basicsalary)
+            const pensioneval = (pension / 100 * basicsalary)
+            const consolidatedreliefeval = (consolidatedrelief / 100 * totalGross) + 200000
+            const deductableDeductions = Number
+                (consolidatedreliefeval + pensioneval + NHFeval + rentReliefeval + intrestonloanforhouseoccupied + nationalheathscheme + nationalheathscheme)
+            const taxableIncome = (totalGross - deductableDeductions)
+            document.getElementById('taxable-amount').innerHTML += taxableIncome
+            console.log(taxableIncome);
+        }
+        function taxo() {
+             const first_intial = taxableIncome - 800000;
+            const first_charge = first_intial * 0.15;
+            const firstCumBal = first_intial - firstcharge;
+            const second_charge = firstCumBal * 0.22;
+            const secondCumBal = firstCumBal - second_charge;
+            const third_charger = secondCumBal * 0.27;
+            let result; 
+
+
+         
+
+        }
+    </script>
+</body>
+
+</html>

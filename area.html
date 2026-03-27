@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        .onclick{
+            padding: 10px 20px;
+            background-color: rebeccapurple;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            
+        }
+       
+    </style>
+</head>
+<body>
+   <h1>Calculate Area of Triangle</h1>
+   <input type="number" placeholder="enter length" id="arealength">
+   <input type="number" placeholder="enter base" id="areabase">
+   <button onclick="clickforanswer()">Click me</button>
+   <div id="result" style="margin: 20px; font-size: 40px; font-weight: 700;">A=</div>
+
+<h1>Calculate Tripezium</h1>
+<input type="number" placeholder="enter the base one" id="baseone">
+<input type="number" placeholder="enter the base two" id="basetwo">
+<input type="number" placeholder="enter the height" id="height"><br><br>
+<button onclick="clickfortripezium()">Tripezium</button>
+  <div id="resultT" style="margin: 20px; font-size: 40px; font-weight: 700;">A=</div>
+
+  <h1>Calculate area of a Circle</h1>
+  <input type="number" placeholder="value of radious" id="radious">
+  <button onclick="areaofcycle()">area of radious</button>
+  <div id="circlespace">area of Circle</div>
+
+     
+    
+<script>
+    function clickforanswer() {
+        const length = document.getElementById('arealength').value
+        const base = document.getElementById('areabase').value
+        const area = 0.5* (length * base)
+        document.getElementById('result').innerHTML =area
+
+        console.log(area);
+        
+    }
+    function clickfortripezium() {
+        const baseone = Number ( document.getElementById('baseone'). value)
+        const basetwo = Number ( document.getElementById('basetwo'). value)
+        const height =  Number (document.getElementById('height').value)
+        const areaoftripezium = 0.5 * (baseone + basetwo) * height
+        document.getElementById('resultT'). innerHTML =areaoftripezium
+        console.log(areaoftripezium);
+        
+    }
+    function areaofcycle(){
+        const radious = Number ( document.getElementById('radious'). value)
+        const pi = 3.14
+        const areaofcircle = pi * (radious**2)
+        console.log(areaofcircle);
+        document.getElementById('circlespace').innerHTML = areaofcircle
+        
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+<!-- <button onclick="calculateArea()">Click me</button>
+<button onclick="areaofsquare()">Click us</button> -->
+<h1>Calculator</h1>
+<input type="number" placeholder="enter the first number" id="firstValue">
+<input type="number" placeholder="enter the second number" id="secondValue">
+<button onclick="multiply()">multiply</button>
+<div id="result"> The result will show= </div>
+
+
+</body>
+ <Script>
+//         function calculateArea () {
+//             const PI = 22/7
+//             console.log (PI);
+//                 }
+// function areaofsquare () {
+//     const length = 10;
+//     let areaofsquare = 10**2
+//     console.log(areaofsquare)
+// }
+function multiply() {
+    const firstNumber = document.getElementById('firstValue') . value
+    const secondNumber = document.getElementById('secondValue') . value
+    const answer=(firstNumber * secondNumber)
+    document.getElementById('result').innerHTML += answer
+    console.log( firstNumber, secondNumber);
+}
+
+    </Script>
+</html>
